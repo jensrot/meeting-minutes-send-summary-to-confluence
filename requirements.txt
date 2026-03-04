@@ -1,0 +1,11 @@
+# Environment variable management
+python-dotenv>=1.0.0
+
+# Atlassian Confluence API
+atlassian-python-api>=3.41.0
+
+# Interactive CLI prompts (arrow key selection)
+questionary>=2.0.0
+
+# Progress bar for CLI
+tqdm>=4.66.0

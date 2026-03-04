@@ -1,0 +1,17 @@
+.env
+output/*
+!output/sample.json
+*.pyc
+__pycache__
+
+# Python bytecode (the __pycache__ folder in your image)
+__pycache__/
+*.pyc
+
+# Visual Studio internal settings (the .vs/ folder in your image)
+.vs/
+
+# Visual Studio project-specific settings
+*.json
+!project.json  # Only keep this if it's a config you manually created
+slnx.sqlite
