@@ -1,10 +1,10 @@
 # Meetily Automation
 
-Export meeting summaries from Meetily to Confluence.
+Export meeting summaries from [Meetily](https://github.com/Zackriya-Solutions/meetily) to [Confluence](https://www.atlassian.com/software/confluence).
 
 ## How It Works
 
-Reads directly from the [Meetily](https://github.com/Zackriya-Solutions/meetily) SQLite database - no server required.
+Reads directly from the Meetily's SQLite database - no server required, only the Meetily app installed locally.
 
 **Database Location:**
 - Windows: `%APPDATA%\com.meetily.ai\meeting_minutes.sqlite`
@@ -12,6 +12,24 @@ Reads directly from the [Meetily](https://github.com/Zackriya-Solutions/meetily)
 - Linux: `~/.local/share/com.meetily.ai/meeting_minutes.sqlite`
 
 ## Installation
+
+Create and activate a [virtual environment](https://docs.python.org/3/library/venv.html), then install dependencies.
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows (PowerShell):**
+```powershell
+venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+```bash
+source venv/bin/activate
+```
 
 ```bash
 pip install -r requirements.txt
@@ -46,30 +64,8 @@ python main.py list
 # Export specific meeting to Confluence
 python main.py export --meeting-id abc123
 
-# Save to a JSON file (without Confluence)
+# Save to a JSON file for debugging (without Confluence)
 python main.py scrape
-```
-
-## Python API
-
-```python
-from db_scraper import DatabaseScraper
-from confluence_exporter import ConfluenceExporter
-from config import ConfluenceConfig
-
-# Read summaries
-scraper = DatabaseScraper()
-summaries = scraper.get_all_summaries()
-
-# Export to Confluence
-config = ConfluenceConfig(
-    url="https://your-domain.atlassian.net",
-    username="your-email@example.com",
-    api_token="your-api-token",
-    space_key="MEET",
-)
-exporter = ConfluenceExporter(config)
-results = exporter.export_summaries(summaries)
 ```
 
 ## Files
@@ -84,5 +80,6 @@ automation/
 ```
 
 ## Remarks
-* This is a prototype, so it is not fully finished and still has flaws
-* Currently working on creating a user friendly CLI
+* This is a prototype, so it is not fully finished and still has flaws.
+* Currently working on creating a user friendly CLI.
+* Using the [Import Audio feature](https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.3.0) after recording a meeting to transcribe a audio file with the strongest available model seems to be better than live transcription (for now). 
